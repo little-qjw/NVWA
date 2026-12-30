@@ -1,0 +1,13 @@
+{
+  "lora_paths": {
+    "shape_slat_flow_model_1024": "../pretrained/NVWA/shape_flow.pt",
+    "tex_slat_flow_model_1024": "../pretrained/NVWA/texture_flow.pt",
+    "uv_slat_flow_model_1024": "../pretrained/NVWA/uv_flow_1024.pt",
+    "sparse_structure_flow_model": "../pretrained/NVWA/sparse_structure_flow.pt"
+  },
+  "full_paths": {
+    "shape_slat_decoder": "../pretrained/NVWA/shape_decoder.pt",
+    "tex_slat_decoder": "../pretrained/NVWA/texture_decoder.pt",
+    "uv_slat_decoder": "../pretrained/TRELLIS.2-4B/ckpts/tex_dec_next_dc_f16c32_fp16.safetensors"
+  }
+}

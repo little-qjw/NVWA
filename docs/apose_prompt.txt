@@ -1,0 +1,58 @@
+Perform a strict identity-preserving pose edit of the input image.
+
+CHANGE ONLY THE PERSON'S BODY POSE:
+
+Repose the person into a symmetric, front-facing, standard A-pose.
+
+- The head, face, gaze, chest, torso, and pelvis face directly toward the camera.
+- Keep the head upright, with the original facial expression.
+- Keep the shoulders level and symmetric.
+- Extend both arms straight outward and downward from the shoulders.
+- Abduct each arm approximately 35–45 degrees away from the side of the torso,
+  so the arms form the two downward-sloping sides of a capital letter A.
+- Keep both hands below elbow level and well below shoulder level.
+- Do not make either arm horizontal or raise the arms into a T-pose.
+- Keep both elbows fully extended, wrists neutral, and palms facing downward.
+- Keep both hands and all fingers natural, complete, separated, and fully visible.
+- Keep both legs straight.
+- Abduct each leg outward approximately 20 degrees from the body's vertical
+  centerline, forming an approximately 40-degree angle between the two legs.
+- Keep both knees straight.
+- Place both feet on the same ground plane, pointing forward or only slightly outward.
+- Keep a clear visible gap between each arm and the torso.
+- Keep a clear visible gap between the two legs.
+- There must be no self-contact or overlap between the arms, torso, hands, or legs.
+- Keep the complete head, hands, fingers, legs, and feet inside the image.
+- Center the full body with sufficient empty margin around the entire silhouette.
+
+PRESERVE EVERYTHING ELSE EXACTLY:
+
+Preserve the same person's exact identity and facial likeness, including facial
+geometry, eyes, eyebrows, nose, lips, ears, skin tone, age, expression, makeup,
+and all visible facial details.
+
+Preserve the exact hairstyle, hairline, hair color, and hair accessories.
+
+Preserve the original body identity and proportions, including shoulder width,
+torso length, waist, limb length, and limb thickness.
+
+Preserve the exact original clothing and shoes:
+garment type, cut, length, fabric, colors, patterns, printed graphics, logos,
+embroidery, seams, buttons, accessories, and material appearance.
+Only adjust the wrinkles and folds that are physically required by the new pose.
+Do not redesign, replace, simplify, recolor, lengthen, or remove any garment.
+
+Preserve the original camera viewpoint, perspective, lighting, shadows,
+background, color balance, photographic style, and image quality.
+
+DO NOT:
+- change the face, identity, body shape, clothing, hairstyle, or background;
+- add or remove clothing, accessories, jewelry, text, or objects;
+- create extra, missing, duplicated, fused, or deformed limbs or fingers;
+- create fabric bridges or webbing between the arms and torso;
+- fuse the two legs or connect the clothing across the leg gap;
+- crop the head, hands, fingers, legs, or feet;
+- output a skeleton, collage, comparison image, caption, border, or watermark.
+
+The output must look like the same original photograph with only the person's
+body pose changed.
