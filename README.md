@@ -26,12 +26,21 @@ Jiaqi&nbsp;Wang<sup>&#42;</sup> · Jiahe&nbsp;Zhu<sup>&#42;</sup> · Jing&nbsp;T
   </tr>
 </table>
 
-NVWA turns a single full-body photo into a textured 3D human. It generates the surface and a semantic UV field together, linking the body and clothing to SMPL-X for animation.
+## Pipeline
 
-| Task | Input | Output |
-| :--- | :--- | :--- |
-| **Generate** | One full-body photo | Textured GLB, UV mesh and turntable videos |
-| **Animate** | One full-body photo and a driving video | Fitted SMPL-X model and animated MP4 |
+<p align="center">
+  <a href="docs/pipeline.jpg?raw=1"><img src="docs/pipeline.jpg" width="100%" alt="NVWA pipeline from a single image through sparse structure, geometry, texture and soft rigging generation to SMPL-X fitting, skinning and animation"></a>
+</p>
+
+## Abstract
+
+Generating high-fidelity, riggable 3D human avatars from a single image remains a fundamental challenge. Native 3D models suffer from limited data and poor generalization. Meanwhile, 2D-inspired methods rely on multi-view or video supervision, which introduces cross-view inconsistency and unstable convergence. To address these limitations, we present **NVWA**, a native 3D generation framework that generates animatable human avatars from a single image through geometry-aligned soft rigging.
+
+Our method makes two key innovations. First, rather than supervising with multi-view renderings or Internet videos, we synthesize a large-scale dataset of explicit 3D human assets for **direct native 3D supervision**. This eliminates the multi-view inconsistency inherent in distillation-based methods and enables substantial gains in geometric fidelity.
+
+Second, we depart from predefined parametric topologies (e.g., SMPL). Such templates constrain outputs to naked-body shapes and cannot model loose clothing or accessories. Instead, we propose **soft rigging**. Our model jointly generates free-form volumetric geometry and a spatially aligned semantic correspondence field. This field establishes per-vertex correspondence to a standard rigging template without restricting the generated shape. Shape generation is thus decoupled from template constraints while full pose controllability is preserved.
+
+To support training, we introduce a scalable pipeline for synthesizing photorealistic explicit 3D humans. We also release **NVWA-100K**, a dataset of 100,000 high-fidelity textured mesh models. Experiments demonstrate that NVWA achieves high fidelity and rigging quality, significantly advancing single-image 3D human generation.
 
 ## 🛠️ Installation
 
@@ -92,6 +101,11 @@ python check_setup.py --download-base --verify
 
 ## 🚀 Usage
 
+| Task | Input | Output |
+| :--- | :--- | :--- |
+| **Generate** | One full-body photo | Textured GLB, UV mesh and turntable videos |
+| **Animate** | One full-body photo and a driving video | Fitted SMPL-X model and animated MP4 |
+
 ### 1. Generate a 3D human
 
 Use the bundled example or a full-body photo in its original pose.
@@ -104,8 +118,6 @@ python example_lora.py \
 Open `outputs/wild_00027/wild_00027_sample.glb` to inspect the textured mesh.
 
 ### 2. Animate a 3D human
-
-![Input image, textured mesh, semantic UV mesh and animated character](docs/nvwa.gif)
 
 Use the bundled A-pose example or edit your photo with [our A-pose prompt](docs/apose_prompt.txt). The command below generates, fits, rigs and animates the character in one run.
 
