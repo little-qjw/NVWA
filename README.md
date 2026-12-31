@@ -156,3 +156,15 @@ Use `--force` only to recompute existing outputs.
 This repository includes inference components derived from TRELLIS.2 and
 O-Voxel. Their licenses and attribution files are retained. Obtain pretrained
 weights, SMPL-X, VPoser, AMASS and LHM under their respective terms.
+
+## Acknowledgments
+
+We thank the authors of the following projects for sharing their research, code, models, and data.
+
+- [IDOL](https://yiyuzhuang.github.io/IDOL/)
+- [TRELLIS.2](https://github.com/microsoft/TRELLIS.2) and [O-Voxel](https://github.com/microsoft/TRELLIS.2/tree/main/o-voxel)
+- [LHM](https://github.com/aigc3d/LHM)
+- [SMPL-X](https://smpl-x.is.tue.mpg.de/), [VPoser](https://github.com/nghorbani/human_body_prior), and [AMASS](https://amass.is.tue.mpg.de/)
+- [Robust Skin Weights Transfer via Weight Inpainting](https://github.com/rin-23/RobustSkinWeightsTransferCode)
+- [DINOv3](https://github.com/facebookresearch/dinov3) and [RMBG-2.0](https://huggingface.co/briaai/RMBG-2.0)
+- [nvdiffrast](https://github.com/NVlabs/nvdiffrast)
