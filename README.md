@@ -27,8 +27,8 @@ links clothing and body geometry to SMPL-X for soft rigging.
 
 | Goal | Input | Entry point | Main result |
 | --- | --- | --- | --- |
-| Generate | One full-body photo in its original pose | `example_lora.py` | Textured GLB and turntable |
-| Animate | One A-pose image and a motion | `example_nvwa.py` | Fitted SMPL-X model and MP4 |
+| Generate | One full-body photo | `example_lora.py` | Textured GLB and turntable |
+| Animate | One full-body photo and a driving video | `example_nvwa.py` | Fitted SMPL-X model and MP4 |
 
 ## Setup
 
