@@ -1,13 +1,19 @@
 # Models for NVWA 1024
 
-Run all commands from the repository root. Keep the code archive and
-`NVWA-1024-weights.zip` separate. The six NVWA checkpoints occupy about
-24.1 GiB after extraction. Allow additional space for base models, the
-Python environment, build files and results.
+Run all commands from the repository root.
 
 ## NVWA weights
 
-Place the archive and its checksum one directory above the repository.
+| Model | Resolution | Size on disk | Download |
+| --- | --- | --- | --- |
+| NVWA-1024 | 1024³ | 24.1 GiB | Hugging Face (coming soon) |
+
+Place the six checkpoints and `SHA256SUMS` in `pretrained/NVWA/`.
+
+<details>
+<summary>Installing from a local ZIP archive</summary>
+
+Place `NVWA-1024-weights.zip` and its checksum one directory above the repository.
 
 ```bash
 (cd .. && sha256sum -c NVWA-1024-weights.zip.sha256)
@@ -17,6 +23,8 @@ sha256sum -c pretrained/NVWA/SHA256SUMS
 
 Use a fresh checkout if an old checkpoint has the same name. The `-n`
 option preserves existing files. Stop if a checksum fails.
+
+</details>
 
 ```text
 pretrained/NVWA/
@@ -38,12 +46,15 @@ configuration takes precedence over the default.
 
 ## Base models for generation
 
-Obtain access to [TRELLIS.2-4B](https://huggingface.co/microsoft/TRELLIS.2-4B),
-[the sparse decoder](https://huggingface.co/microsoft/TRELLIS-image-large),
-[DINOv3 ViT-L/16](https://huggingface.co/facebook/dinov3-vitl16-pretrain-lvd1689m)
-and [RMBG-2.0](https://huggingface.co/briaai/RMBG-2.0) under their respective
-terms. Accept any required access requests using your own account. The
-background model loads Python code from the specified RMBG revision.
+| Model | Component | Download |
+| --- | --- | --- |
+| TRELLIS.2-4B | Base 3D model | [Hugging Face](https://huggingface.co/microsoft/TRELLIS.2-4B) |
+| TRELLIS-image-large | Sparse structure decoder | [Hugging Face](https://huggingface.co/microsoft/TRELLIS-image-large) |
+| DINOv3 ViT-L/16 | Image encoder | [Hugging Face](https://huggingface.co/facebook/dinov3-vitl16-pretrain-lvd1689m) |
+| RMBG-2.0 | Background removal | [Hugging Face](https://huggingface.co/briaai/RMBG-2.0) |
+
+Request access to each model as required by its terms. The background model
+loads Python code from the specified RMBG revision.
 
 ```bash
 hf auth login
@@ -97,10 +108,7 @@ pretrained/SMPLX-Params/
     └── snapshots/*.ckpt
 ```
 
-For animation, edit the original photo with the
-[A-pose editing prompt](../docs/apose_prompt.txt) first. Save the edited image as
-`person_apose.png`. For a quick test, use the bundled
-`example/reproduction/wild_00025.png`, which is already in A-pose.
+For animation, use [our prompt](../docs/apose_prompt.txt) to edit your image into an A-pose.
 
 ```bash
 python check_setup.py --animation

@@ -88,30 +88,23 @@ Use the CPython 3.10 Linux x86-64 wheel for CUDA 12, Torch 2.6 and
 In a new terminal, activate `nvwa` and repeat the exports above. Check that
 `nvcc --version` reports CUDA 12.4, especially on systems with multiple toolkits.
 
-### Prepare models
+### Pretrained Weights
 
-Put `NVWA-1024-weights.zip` beside the `NVWA/` directory. Extract the six
-NVWA checkpoints from the repository root.
+| Model | Resolution | Size on disk | Download |
+| --- | --- | --- | --- |
+| NVWA-1024 | 1024³ | 24.1 GiB | Hugging Face (coming soon) |
+
+Place the [six NVWA checkpoints and their checksums](pretrained/README.md#nvwa-weights)
+in `pretrained/NVWA/`. Then request access to the
+[base models](pretrained/README.md#base-models-for-generation) and run the following
+commands to download them and verify your installation.
 
 ```bash
-unzip -n ../NVWA-1024-weights.zip
+hf auth login
+python check_setup.py --download-base --verify
 ```
-
-The archive contains only NVWA weights. Obtain access to the
-[base models](pretrained/README.md#base-models-for-generation) and choose one way
-to provide them.
-
-| Available models | What to do |
-| --- | --- |
-| Local model files | Copy the authorized snapshots into the [documented paths](pretrained/README.md). Check that symlinks resolve on this machine. |
-| Download from Hugging Face | Run `hf auth login` and then `python check_setup.py --download-base`. |
 
 For animation, also install [SMPL-X and VPoser](pretrained/README.md#additional-assets-for-animation).
-Run the file, checksum, import and GPU checks before inference.
-
-```bash
-python check_setup.py --verify
-```
 
 ## 1. Generate a character
 
@@ -150,10 +143,7 @@ For the example motion, open
 For another motion, adjust the frame range, stride and frame rate to match
 the clip. Omit the frame range to use the full sequence.
 
-**Your own character.** Upload the original photo to ChatGPT and paste the
-[A-pose editing prompt](docs/apose_prompt.txt). Keep the complete person in
-frame and check the gaps between the arms, torso and legs. Save the edited
-image under a new filename and use it as `--input-image`.
+**Your own character.** Use [our prompt](docs/apose_prompt.txt) to edit your image into an A-pose before animation.
 
 **Video motion.** With LHM and its model assets installed, replace the motion
 argument with `--motion /path/to/video.mp4 --lhm-root /path/to/LHM`.
