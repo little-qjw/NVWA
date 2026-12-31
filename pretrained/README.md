@@ -87,10 +87,7 @@ set `export HF_HUB_OFFLINE=1` after preparing all models.
 ## Check the installation
 
 Run `python check_setup.py --verify` to check the six NVWA checkpoints,
-the local base-model layout, imports and CUDA availability. Then run the
-[generation example](../README.md#1-generate-a-character) and open the
-textured GLB. For a complete generation and motion test, follow the
-[animation example](../README.md#2-animate-a-character).
+the local base-model layout, imports and CUDA availability.
 
 ## Additional assets for animation
 

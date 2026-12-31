@@ -10,8 +10,6 @@ Nanjing University · ICLR 2027
 
 <sub><sup>&#42;</sup> Equal contribution &nbsp; <sup>†</sup> Corresponding authors</sub>
 
-[Demo](#demo) · [Setup](#setup) · [Generation](#1-generate-a-character) · [Animation](#2-animate-a-character) · [Model files](pretrained/README.md) · [A-pose prompt](docs/apose_prompt.txt)
-
 </div>
 
 ## Demo
@@ -29,28 +27,8 @@ links clothing and body geometry to SMPL-X for soft rigging.
 
 | Goal | Input | Entry point | Main result |
 | --- | --- | --- | --- |
-| [Generate](#1-generate-a-character) | One full-body photo in its original pose | `example_lora.py` | Textured GLB and turntable |
-| [Animate](#2-animate-a-character) | One A-pose image and a motion | `example_nvwa.py` | Fitted SMPL-X model and MP4 |
-
-<details>
-<summary>Paper abstract</summary>
-
-Generating high-fidelity, riggable 3D humans from a single image remains
-challenging: native 3D models are limited by scarce training data, while
-methods based on multi-view or video supervision often suffer from cross-view
-inconsistency and unstable optimization. We introduce NVWA, a native 3D
-generation framework trained directly on large-scale explicit 3D human assets.
-This direct 3D supervision substantially improves geometric fidelity without
-relying on multi-view distillation. NVWA also removes the constraints of
-predefined parametric body topologies through **soft rigging**. It jointly
-generates textured free-form geometry and a spatially aligned semantic
-correspondence field, establishing per-vertex correspondences to a standard
-rigging template while preserving loose garments, accessories, and full pose
-controllability. To support scalable training, we introduce NVWA-100K, a
-dataset of 100,000 high-fidelity textured human meshes. Experiments demonstrate
-state-of-the-art generation fidelity and rigging quality.
-
-</details>
+| Generate | One full-body photo in its original pose | `example_lora.py` | Textured GLB and turntable |
+| Animate | One A-pose image and a motion | `example_nvwa.py` | Fitted SMPL-X model and MP4 |
 
 ## Setup
 
