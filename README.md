@@ -1,15 +1,4 @@
-<div align="center">
-
-# NVWA
-
-### Native 3D Human Generation with<br>Geometry-Aligned Soft Rigging from a Single Image
-
-Jiaqi&nbsp;Wang<sup>&#42;</sup> · Jiahe&nbsp;Zhu<sup>&#42;</sup> · Jing&nbsp;Tian · Jiawei&nbsp;Zhang · Zhiyang&nbsp;Liang · Yiyu&nbsp;Zhuang<sup>†</sup> · Hao&nbsp;Zhu<sup>†</sup>
-
-**Nanjing University** &nbsp;·&nbsp; **ICLR 2027**<br>
-<sub>&#42; Equal contribution &nbsp;&nbsp; † Corresponding authors</sub>
-
-</div>
+# NVWA: Native 3D Human Generation with Geometry-Aligned Soft Rigging from a Single Image
 
 <table>
   <tr>
