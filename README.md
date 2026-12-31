@@ -1,5 +1,9 @@
 # NVWA: Native 3D Human Generation with Geometry-Aligned Soft Rigging from a Single Image
 
+![Project Page — Coming Soon](https://img.shields.io/badge/Project%20Page-Coming%20Soon-0073e6)
+[![Paper — OpenReview](https://img.shields.io/badge/Paper-OpenReview-b31b1b)](https://openreview.net/forum?id=f0b2AnYdEE)
+![Hugging Face — Coming Soon](https://img.shields.io/badge/Hugging%20Face-Coming%20Soon-ffcc4d)
+
 <table>
   <tr>
     <td align="center" valign="top" width="50%">
