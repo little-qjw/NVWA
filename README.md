@@ -42,6 +42,12 @@ Jiaqi&nbsp;Wang<sup>&#42;</sup> · Jiahe&nbsp;Zhu<sup>&#42;</sup> · Jing&nbsp;T
 
 - **Scalable 3D human data.** We built a pipeline for synthesizing photorealistic 3D humans at scale. It produced **NVWA-100K**, one of the largest collections of textured 3D human meshes, with 100,000 high-fidelity models.
 
+## Data Pipeline
+
+<p align="center">
+  <a href="docs/data-pipeline.png?raw=1"><img src="docs/data-pipeline.png" width="100%" alt="NVWA-100K data collection, filtering and 3D asset generation for 80,000 models in varied poses and 20,000 in A-pose"></a>
+</p>
+
 ## 🛠️ Installation
 
 ### Prerequisites
