@@ -7,7 +7,7 @@
 <table>
   <tr>
     <td align="center" valign="top" width="50%">
-      <a href="example/readme_demo/showcase.mp4?raw=1"><img src="example/readme_demo/nvwa-hero.jpg" width="100%" alt="NVWA demo featuring a figure in a flowing red robe"></a><br>
+      <a href="example/readme_demo/showcase.mp4?raw=1"><img src="example/readme_demo/nvwa-hero.jpg" width="100%" alt="NVWA demo featuring the lead dancer in red"></a><br>
       <a href="example/readme_demo/showcase.mp4?raw=1"><strong>▶ Demo Video</strong></a><br>
       <sub>NVWA &nbsp;·&nbsp; 2:08</sub>
     </td>
