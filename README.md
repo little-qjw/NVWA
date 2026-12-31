@@ -2,136 +2,149 @@
 
 # NVWA
 
-**Native 3D Human Generation with Geometry-Aligned Soft Rigging from a Single Image**
+### Native 3D Human Generation with<br>Geometry-Aligned Soft Rigging from a Single Image
 
-Jiaqi Wang<sup>&#42;</sup>, Jiahe Zhu<sup>&#42;</sup>, Jing Tian, Jiawei Zhang, Zhiyang Liang, Yiyu Zhuang<sup>†</sup>, Hao Zhu<sup>†</sup>
+Jiaqi&nbsp;Wang<sup>&#42;</sup> · Jiahe&nbsp;Zhu<sup>&#42;</sup> · Jing&nbsp;Tian · Jiawei&nbsp;Zhang · Zhiyang&nbsp;Liang · Yiyu&nbsp;Zhuang<sup>†</sup> · Hao&nbsp;Zhu<sup>†</sup>
 
-Nanjing University · ICLR 2027
-
-<sub><sup>&#42;</sup> Equal contribution &nbsp; <sup>†</sup> Corresponding authors</sub>
+**Nanjing University** &nbsp;·&nbsp; **ICLR 2027**<br>
+<sub>&#42; Equal contribution &nbsp;&nbsp; † Corresponding authors</sub>
 
 </div>
 
-## Demo
+<table>
+  <tr>
+    <td align="center" valign="top" width="50%">
+      <a href="example/readme_demo/showcase.mp4?raw=1"><img src="example/readme_demo/nvwa-hero.jpg" width="100%" alt="NVWA demo featuring a figure in a flowing red robe"></a><br>
+      <a href="example/readme_demo/showcase.mp4?raw=1"><strong>▶ Demo Video</strong></a><br>
+      <sub>NVWA &nbsp;·&nbsp; 2:08</sub>
+    </td>
+    <td align="center" valign="top" width="50%">
+      <a href="example/readme_demo/museum.mp4?raw=1"><img src="example/readme_demo/nocturne.jpg" width="100%" alt="A scene from A Night at the Museum"></a><br>
+      <a href="example/readme_demo/museum.mp4?raw=1"><strong>▶ A Night at the Museum</strong></a><br>
+      <sub>NVWA + Astra &nbsp;·&nbsp; 2:39</sub>
+    </td>
+  </tr>
+</table>
 
-### [Technical Demo](example/readme_demo/showcase.mp4?raw=1)
+NVWA turns a single full-body photo into a textured 3D human. It generates the surface and a semantic UV field together, linking the body and clothing to SMPL-X for animation.
 
-[![Technical Demo](example/readme_demo/nvwa-hero.jpg)](example/readme_demo/showcase.mp4?raw=1)
+| Task | Input | Output |
+| :--- | :--- | :--- |
+| **Generate** | One full-body photo | Textured GLB, UV mesh and turntable videos |
+| **Animate** | One full-body photo and a driving video | Fitted SMPL-X model and animated MP4 |
 
-### [Creative Demo — A Night at the Museum](example/readme_demo/museum.mp4?raw=1)
+## 🛠️ Installation
 
-[![Creative Demo — A Night at the Museum](example/readme_demo/nocturne.jpg)](example/readme_demo/museum.mp4?raw=1)
+### Prerequisites
 
-NVWA predicts a free-form surface and a semantic UV field together. The UV field
-links clothing and body geometry to SMPL-X for soft rigging.
+- **System** — Linux or WSL2 with an NVIDIA GPU. Use a Linux filesystem for the project and build directory.
+- **CUDA** — CUDA 12.4 toolkit with `nvcc` and a compatible driver.
+- **Tools** — Conda, Git, unzip, a C++ compiler and EGL. Building the extensions requires GPU and network access.
 
-| Goal | Input | Entry point | Main result |
-| --- | --- | --- | --- |
-| Generate | One full-body photo | `example_lora.py` | Textured GLB and turntable |
-| Animate | One full-body photo and a driving video | `example_nvwa.py` | Fitted SMPL-X model and MP4 |
+### Environment
 
-## Setup
-
-Use **Linux or WSL2**, an NVIDIA GPU and a driver compatible with CUDA 12.4.
-Install Conda, Git, unzip, a C++ compiler, EGL and the **CUDA 12.4 toolkit**
-including `nvcc`. The commands below target Ubuntu 22.04, Python 3.10 and
-PyTorch 2.6.0. Use a Linux filesystem for the project and build directory.
-Compiling the extensions requires a visible GPU and network access.
-
-### Create the environment
-
-From a fresh checkout or the extracted `NVWA/` directory, run the following.
-If CUDA is installed elsewhere, set `CUDA_HOME` to that installation.
+These commands target Ubuntu 22.04, Python 3.10 and PyTorch 2.6.0. Run them from the repository root. Adjust `CUDA_HOME` if needed.
 
 ```bash
 conda create -y -n nvwa python=3.10 pip
 conda activate nvwa
+
 export CUDA_HOME=/usr/local/cuda-12.4
 export PATH="$CUDA_HOME/bin:$PATH"
 export PYOPENGL_PLATFORM=egl
 export MAX_JOBS=4
 export PIP_CONFIG_FILE=/dev/null
+
 nvidia-smi
 nvcc --version
 python -m pip install torch==2.6.0 torchvision==0.21.0
-bash setup.sh --basic --flash-attn --cumesh --flexgemm --o-voxel --nvdiffrast --nvdiffrec
+bash setup.sh --basic --flash-attn --cumesh --flexgemm \
+  --o-voxel --nvdiffrast --nvdiffrec
 ```
 
-The Linux x86-64 PyPI build of PyTorch 2.6.0 includes CUDA 12.4 support.
-The pip setting isolates the install from machine-specific configuration.
-Optionally set `PIP_FIND_LINKS` to a local wheel directory before installation.
-This also works for the [FlashAttention 2.7.3 release](https://github.com/Dao-AILab/flash-attention/releases/tag/v2.7.3).
-Use the CPython 3.10 Linux x86-64 wheel for CUDA 12, Torch 2.6 and
-`cxx11abiFALSE` with the PyTorch build above.
-In a new terminal, activate `nvwa` and repeat the exports above. Check that
-`nvcc --version` reports CUDA 12.4, especially on systems with multiple toolkits.
+In a new terminal, activate `nvwa` and repeat the exports above.
 
-### Pretrained Weights
+<details>
+<summary>CUDA and FlashAttention installation notes</summary>
+
+The Linux x86-64 PyPI build of PyTorch 2.6.0 includes CUDA 12.4 support. Check that `nvcc --version` reports CUDA 12.4, especially if you have multiple toolkits installed.
+
+`PIP_CONFIG_FILE=/dev/null` isolates the install from local pip configuration. To use a local wheel directory, set `PIP_FIND_LINKS` before installation. For [FlashAttention 2.7.3](https://github.com/Dao-AILab/flash-attention/releases/tag/v2.7.3), choose the CPython 3.10 Linux x86-64 wheel for CUDA 12, Torch 2.6 and `cxx11abiFALSE`.
+
+</details>
+
+## 📦 Pretrained Weights
 
 | Model | Resolution | Size on disk | Download |
-| --- | --- | --- | --- |
-| NVWA-1024 | 1024³ | 24.1 GiB | Hugging Face (coming soon) |
+| :--- | :---: | ---: | :--- |
+| **NVWA-1024** | 1024³ | 24.1 GiB | Hugging Face (coming soon) |
 
-Place the [six NVWA checkpoints and their checksums](pretrained/README.md#nvwa-weights)
-in `pretrained/NVWA/`. Then request access to the
-[base models](pretrained/README.md#base-models-for-generation) and run the following
-commands to download them and verify your installation.
+1. Place the [six NVWA checkpoints and their checksums](pretrained/README.md#nvwa-weights) in `pretrained/NVWA/`.
+2. Request access to the [base models](pretrained/README.md#base-models-for-generation).
+3. For animation, also install [SMPL-X and VPoser](pretrained/README.md#additional-assets-for-animation).
+
+Download the base models and verify the installation.
 
 ```bash
 hf auth login
 python check_setup.py --download-base --verify
 ```
 
-For animation, also install [SMPL-X and VPoser](pretrained/README.md#additional-assets-for-animation).
+## 🚀 Usage
 
-## 1. Generate a character
+### 1. Generate a 3D human
 
-Use the bundled example below or replace the input with your own photo.
-No pose editing is required for static generation.
+Use the bundled example or a full-body photo in its original pose.
 
 ```bash
-python example_lora.py --input-image example/static_generation/wild_00027.png --gpu-id 0
+python example_lora.py \
+  --input-image example/static_generation/wild_00027.png --gpu-id 0
 ```
 
 Open `outputs/wild_00027/wild_00027_sample.glb` to inspect the textured mesh.
-The same folder contains the semantic UV mesh and two turntable videos.
 
-## 2. Animate a character
+### 2. Animate a 3D human
 
-This command generates, fits, rigs and animates the character. You can start
-here without running the static generation example.
+![Input image, textured mesh, semantic UV mesh and animated character](docs/nvwa.gif)
 
-<img src="docs/nvwa.gif" width="100%" alt="A-pose input, rotating PBR render, aligned semantic UV mesh and the avatar performing an AMASS kick">
+Use the bundled A-pose example or edit your photo with [our A-pose prompt](docs/apose_prompt.txt). The command below generates, fits, rigs and animates the character in one run.
 
-**First run.** The repository includes an edited A-pose image. Supply an
-AMASS SMPL-X motion from your own [AMASS](https://amass.is.tue.mpg.de/)
-installation. Set `MOTION` to the local NPZ path. The example samples every
-fourth frame of a 120 FPS clip and writes a 30 FPS video.
+#### Driving video
+
+Install [LHM](https://github.com/aigc3d/LHM) and its model assets, then set the video and LHM paths below.
+
+```bash
+python check_setup.py --animation
+python example_nvwa.py \
+  --input-image example/reproduction/wild_00025.png \
+  --gpu-id 0 --animate \
+  --motion /path/to/video.mp4 --lhm-root /path/to/LHM
+```
+
+<details>
+<summary><strong>AMASS motion (.npz)</strong></summary>
+
+Set `MOTION` to a local SMPL-X sequence from [AMASS](https://amass.is.tue.mpg.de/). This example samples every fourth frame of a 120 FPS clip and writes a 30 FPS video.
 
 ```bash
 python check_setup.py --animation
 MOTION="/path/to/0017_WushuKicks001_stageii.npz"
-python example_nvwa.py --input-image example/reproduction/wild_00025.png \
+python example_nvwa.py \
+  --input-image example/reproduction/wild_00025.png \
   --gpu-id 0 --animate --motion "$MOTION" \
   --start-frame 72 --end-frame 312 --frame-stride 4 --output-fps 30
 ```
 
-For the example motion, open
-`outputs/wild_00025/results/0017_WushuKicks001_stageii/0017_WushuKicks001_stageii.mp4`.
-For another motion, adjust the frame range, stride and frame rate to match
-the clip. Omit the frame range to use the full sequence.
+For this motion, open `outputs/wild_00025/results/0017_WushuKicks001_stageii/0017_WushuKicks001_stageii.mp4`. For other clips, adjust the frame range, stride and frame rate. Omit the frame range to use the full sequence.
 
-**Your own character.** Use [our prompt](docs/apose_prompt.txt) to edit your image into an A-pose before animation.
-
-**Video motion.** With LHM and its model assets installed, replace the motion
-argument with `--motion /path/to/video.mp4 --lhm-root /path/to/LHM`.
-Use a video-appropriate frame range and rate.
+</details>
 
 ### Outputs
 
-Both commands default to `./outputs/`. Add `--output-dir "/path/to/my results"`
-to either command. Set `--animation-output-dir /path/to/videos` to change only
-the animation folder. The image and motion names below omit the extension.
+Both commands write to `./outputs/` by default. Use `--output-dir` to change the root directory or `--animation-output-dir` to change only the animation folder.
+
+<details>
+<summary>Output files and directory structure</summary>
 
 ```text
 outputs/
@@ -147,17 +160,17 @@ outputs/
     └── optimized_params.pkl
 ```
 
-The animation pipeline resumes completed stages by filename. Use a new
-output directory when replacing an input or changing the motion settings.
-Use `--force` only to recompute existing outputs.
+</details>
 
-## Third-party components
+The animation pipeline resumes completed stages by filename. Use a new output directory when changing the input or motion settings. Use `--force` only to recompute existing outputs.
+
+## 📄 Third-Party Components
 
 This repository includes inference components derived from TRELLIS.2 and
 O-Voxel. Their licenses and attribution files are retained. Obtain pretrained
 weights, SMPL-X, VPoser, AMASS and LHM under their respective terms.
 
-## Acknowledgments
+## 🙏 Acknowledgments
 
 We thank the authors of the following projects for sharing their research, code, models, and data.
 
