@@ -26,21 +26,21 @@ Jiaqi&nbsp;Wang<sup>&#42;</sup> · Jiahe&nbsp;Zhu<sup>&#42;</sup> · Jing&nbsp;T
   </tr>
 </table>
 
+**NVWA** is a native 3D generation framework that turns a single full-body image into a textured, animatable 3D human. Its **geometry-aligned soft rigging** preserves the shapes of loose garments and accessories while letting you animate the avatar with a driving video or an SMPL-X motion sequence.
+
 ## Pipeline
 
 <p align="center">
   <a href="docs/pipeline.jpg?raw=1"><img src="docs/pipeline.jpg" width="100%" alt="NVWA pipeline from a single image through sparse structure, geometry, texture and soft rigging generation to SMPL-X fitting, skinning and animation"></a>
 </p>
 
-## Abstract
+## Key Contributions
 
-Generating high-fidelity, riggable 3D human avatars from a single image remains a fundamental challenge. Native 3D models suffer from limited data and poor generalization. Meanwhile, 2D-inspired methods rely on multi-view or video supervision, which introduces cross-view inconsistency and unstable convergence. To address these limitations, we present **NVWA**, a native 3D generation framework that generates animatable human avatars from a single image through geometry-aligned soft rigging.
+- **Native 3D human generation.** We adapt a pretrained 3D generative model to clothed humans by training it directly on textured 3D meshes. This avoids inconsistencies between independently synthesized views and improves geometric fidelity on real-world photos.
 
-Our method makes two key innovations. First, rather than supervising with multi-view renderings or Internet videos, we synthesize a large-scale dataset of explicit 3D human assets for **direct native 3D supervision**. This eliminates the multi-view inconsistency inherent in distillation-based methods and enables substantial gains in geometric fidelity.
+- **Soft rigging.** NVWA jointly generates a free-form mesh and a semantic correspondence field aligned with its surface. The field maps each vertex to a rigging template, so the mesh can follow SMPL-X motion without sharing the template’s topology.
 
-Second, we depart from predefined parametric topologies (e.g., SMPL). Such templates constrain outputs to naked-body shapes and cannot model loose clothing or accessories. Instead, we propose **soft rigging**. Our model jointly generates free-form volumetric geometry and a spatially aligned semantic correspondence field. This field establishes per-vertex correspondence to a standard rigging template without restricting the generated shape. Shape generation is thus decoupled from template constraints while full pose controllability is preserved.
-
-To support training, we introduce a scalable pipeline for synthesizing photorealistic explicit 3D humans. We also release **NVWA-100K**, a dataset of 100,000 high-fidelity textured mesh models. Experiments demonstrate that NVWA achieves high fidelity and rigging quality, significantly advancing single-image 3D human generation.
+- **Scalable 3D human data.** We built a pipeline for synthesizing photorealistic 3D humans at scale. It produced **NVWA-100K**, one of the largest collections of textured 3D human meshes, with 100,000 high-fidelity models.
 
 ## 🛠️ Installation
 
