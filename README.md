@@ -26,7 +26,7 @@ Jiaqi&nbsp;Wang<sup>&#42;</sup> · Jiahe&nbsp;Zhu<sup>&#42;</sup> · Jing&nbsp;T
   </tr>
 </table>
 
-**NVWA** is a native 3D generation framework that turns a single full-body image into a textured, animatable 3D human. Its **geometry-aligned soft rigging** preserves the shapes of loose garments and accessories while letting you animate the avatar with a driving video or an SMPL-X motion sequence.
+**NVWA** is a native 3D generation framework that turns a single full-body image into a textured, animatable 3D human. Its **geometry-aligned soft rigging** decouples geometric generation from template constraints, enabling expressive modeling of loose garments and accessories while supporting riggability.
 
 ## Pipeline
 
